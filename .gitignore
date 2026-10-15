@@ -1,0 +1,19 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Locales y logs
+*.log
+*.local
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
+*.tsbuildinfo

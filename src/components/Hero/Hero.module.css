@@ -1,0 +1,66 @@
+.hero {
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 40px var(--gutter) 32px;
+  scroll-margin-top: var(--header-h);
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgb(212 255 58 / 0.14), transparent 70%),
+    radial-gradient(50% 70% at 0% 30%, rgb(77 163 255 / 0.12), transparent 70%);
+}
+
+.kicker {
+  color: var(--ball);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  font-size: clamp(3.2rem, 14vw, 7.5rem);
+  margin: 8px 0 14px;
+  max-width: 12ch;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: clamp(1rem, 2.6vw, 1.2rem);
+  max-width: 46ch;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+.count {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.cta {
+  color: var(--ball);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}

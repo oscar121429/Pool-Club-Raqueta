@@ -1,0 +1,136 @@
+import type { Pool } from '@/types/pool';
+import { SITE } from '@/config/site';
+
+const PRICE_EUR = SITE.priceEur;
+
+const img = (file: string, es: string, en: string, focalPoint = '50% 40%') => ({
+  src: `${import.meta.env.BASE_URL}pools/${file}.png`,
+  alt: { es, en },
+  width: 744,
+  height: 500,
+  focalPoint,
+});
+
+export const POOLS = [
+  {
+    id: 'miercoles-masculina-4alta',
+    day: 'wednesday',
+    startTime: '21:30',
+    endTime: '23:00',
+    category: 'male',
+    levels: ['4high'],
+    description: {
+      es: 'Partidos intensos bajo los focos para cerrar la mitad de la semana.',
+      en: 'Intense night matches under the floodlights to cap off midweek.',
+    },
+    media: { image: img('chico_remate', 'Jugador lanzando la pelota para rematar', 'Player tossing the ball up for a smash') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'jueves-mixta-4-3',
+    day: 'thursday',
+    startTime: '21:30',
+    endTime: '23:00',
+    category: 'mixed',
+    levels: ['4', '3'],
+    description: {
+      es: 'Parejas mixtas en un ambiente competitivo y divertido.',
+      en: 'Mixed pairs in a competitive yet fun atmosphere.',
+    },
+    media: { image: img('pareja_definiendo', 'Pareja mixta en posición de espera junto a la red', 'Mixed pair ready at the net') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'viernes-femenina-4',
+    day: 'friday',
+    startTime: '20:00',
+    endTime: '21:30',
+    category: 'female',
+    levels: ['4'],
+    description: {
+      es: 'La mejor forma de empezar el fin de semana sobre la pista.',
+      en: 'The best way to kick off the weekend on court.',
+    },
+    media: { image: img('chica_remate', 'Jugadora saltando a rematar', 'Player stretching up for a smash') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'sabado-0900-5',
+    day: 'saturday',
+    startTime: '09:00',
+    endTime: '10:30',
+    category: 'open',
+    levels: ['5'],
+    description: {
+      es: 'Empieza el sábado jugando, ideal para ganar ritmo y confianza.',
+      en: 'Start your Saturday on court, ideal to build rhythm and confidence.',
+    },
+    media: { image: img('chica_derecha', 'Jugadora golpeando una derecha en carrera', 'Player hitting a forehand on the run') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'sabado-1030-masculina-4',
+    day: 'saturday',
+    startTime: '10:30',
+    endTime: '12:30',
+    category: 'male',
+    levels: ['4'],
+    description: {
+      es: 'Sábado a tope y que ruede la bola.',
+      en: 'Full-on Saturday, keep the ball rolling.',
+    },
+    media: { image: img('pareja_masculina', 'Dos jugadores chocando la mano tras un punto', 'Two players high-fiving after a point') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'sabado-1900-mixta-4',
+    day: 'saturday',
+    startTime: '19:00',
+    endTime: '21:00',
+    category: 'mixed',
+    levels: ['4'],
+    description: {
+      es: 'Atardecer, buen ambiente y pádel para terminar el sábado.',
+      en: 'Sunset, good vibes and padel to end your Saturday.',
+    },
+    media: { image: img('pareja_mixta', 'Pareja mixta chocando la mano en la red', 'Mixed pair high-fiving at the net') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'domingo-1030-masculina-4',
+    day: 'sunday',
+    startTime: '10:30',
+    endTime: '12:30',
+    category: 'male',
+    levels: ['4'],
+    description: {
+      es: 'La pista está lista, ¿y tú?',
+      en: 'The court is ready, are you?',
+    },
+    media: { image: img('chico_volea', 'Jugador ejecutando una volea junto a la red', 'Player hitting a volley at the net') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+  {
+    id: 'domingo-1900-masculina-3',
+    day: 'sunday',
+    startTime: '19:00',
+    endTime: '21:00',
+    category: 'male',
+    levels: ['3'],
+    highlight: 'top-level',
+    description: {
+      es: 'Buenos intercambios, puntos disputados y pádel del bueno.',
+      en: 'Great rallies, hard-fought points and quality padel.',
+    },
+    media: { image: img('chico_reves', 'Jugador preparando un revés', 'Player winding up a backhand') },
+    priceEur: PRICE_EUR,
+    active: true,
+  },
+] as const satisfies readonly Pool[];

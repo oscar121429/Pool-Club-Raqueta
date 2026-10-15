@@ -1,0 +1,251 @@
+.card {
+  --accent: var(--ball);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 740px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  scroll-margin-top: calc(var(--header-h) + 12px);
+  box-shadow: 0 0 0 2px var(--accent), 0 20px 60px -20px var(--accent);
+}
+
+.media {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -2;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transform: scale(var(--media-scale));
+  transition: transform 0.6s ease;
+}
+
+/* Móvil: la imagen ocupa la parte superior y se funde con el fondo para leer el texto */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgb(7 11 20 / 0.6) 0,
+    rgb(7 11 20 / 0) 90px,
+    rgb(7 11 20 / 0.12) 190px,
+    rgb(7 11 20 / 0.78) 300px,
+    var(--bg) 380px
+  );
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px;
+}
+
+.tag,
+.star {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.tag {
+  background: var(--accent);
+  color: #08101c;
+}
+
+.star {
+  background: rgb(7 11 20 / 0.7);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  backdrop-filter: blur(6px);
+}
+
+.content {
+  padding: 0 20px 24px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.day {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.time {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  font-size: clamp(2.6rem, 12.5vw, 6.5rem);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.level {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(8px);
+  font-size: 0.95rem;
+}
+
+.level strong {
+  color: var(--accent);
+}
+
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.currency {
+  margin-left: 2px;
+  font-size: 1.5rem;
+}
+
+.priceText {
+  display: grid;
+  line-height: 1.25;
+}
+
+.priceText strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.priceText small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.desc {
+  color: #d5dcec;
+  max-width: 46ch;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #04210f;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 640px) {
+  .cta {
+    width: auto;
+  }
+}
+
+/* Tablet: misma composición apilada, con la imagen más grande */
+@media (min-width: 768px) {
+  .card {
+    min-height: 900px;
+  }
+  .media {
+    height: 480px;
+  }
+  .overlay {
+    background: linear-gradient(
+      to bottom,
+      rgb(7 11 20 / 0.55) 0,
+      rgb(7 11 20 / 0) 110px,
+      rgb(7 11 20 / 0.1) 250px,
+      rgb(7 11 20 / 0.8) 400px,
+      var(--bg) 480px
+    );
+  }
+  .top {
+    padding: 28px 36px;
+  }
+  .content {
+    padding: 0 36px 40px;
+  }
+  .time {
+    font-size: clamp(4rem, 9vw, 6.5rem);
+  }
+}
+
+/* Escritorio: texto a la izquierda, imagen a la derecha con degradado lateral */
+@media (min-width: 1024px) {
+  .card {
+    min-height: 600px;
+  }
+  .media {
+    inset: 0 0 0 auto;
+    width: 70%;
+    height: 100%;
+  }
+  .overlay {
+    background:
+      linear-gradient(
+        to right,
+        var(--bg) 0%,
+        var(--bg) 28%,
+        rgb(7 11 20 / 0.86) 38%,
+        rgb(7 11 20 / 0.4) 54%,
+        rgb(7 11 20 / 0.06) 78%
+      ),
+      linear-gradient(to top, rgb(7 11 20 / 0.55), transparent 35%),
+      linear-gradient(to bottom, rgb(7 11 20 / 0.4), transparent 20%);
+  }
+  .content {
+    max-width: 560px;
+  }
+  .time {
+    font-size: clamp(4rem, 6vw, 6.5rem);
+  }
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --media-scale: 1.03;
+  }
+}

@@ -1,0 +1,76 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(7 11 20 / 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+
+.inner {
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'brand lang' 'nav nav';
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Arial Narrow', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  color: #f4f6fb;
+}
+
+.accent {
+  color: #d4ff3a;
+  letter-spacing: 0.22em;
+}
+
+.nav {
+  grid-area: nav;
+}
+
+.inner > :last-child {
+  grid-area: lang;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 'brand nav lang';
+    gap: 24px;
+  }
+  .nav {
+    justify-self: center;
+  }
+}

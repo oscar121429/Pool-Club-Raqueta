@@ -1,0 +1,31 @@
+:root {
+  --bg: #070b14;
+  --surface: #0f1626;
+  --surface-2: #17203a;
+  --text: #f4f6fb;
+  --muted: #a3aec8;
+  --line: rgb(255 255 255 / 0.12);
+
+  --ball: #d4ff3a;
+  --c-male: #4da3ff;
+  --c-female: #ff6fb0;
+  --c-mixed: #ffb84d;
+  --c-open: #d4ff3a;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --gutter: 16px;
+  --header-h: 112px;
+  --radius: 28px;
+  --max: 1200px;
+
+  --media-scale: 1; /* gancho futuro: hover/scroll */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+    --header-h: 76px;
+  }
+}

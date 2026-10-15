@@ -1,0 +1,131 @@
+.section {
+  --accent: var(--ball);
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin: 0 auto 48px;
+  padding: 0 var(--gutter);
+  display: grid;
+  gap: 20px;
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+.info {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: center;
+}
+
+.kicker {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(2.6rem, 10vw, 4.5rem);
+}
+
+.subtitle {
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.address strong {
+  font-weight: 600;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0b1200;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  width: 100%;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0b1200;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.map {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 2px var(--accent), 0 20px 60px -20px var(--accent);
+  background: var(--surface);
+}
+
+.map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Mapa en tonos oscuros para integrarlo con el resto de la web */
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(0.95) contrast(0.95);
+}
+
+@media (min-width: 640px) {
+  .cta {
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    gap: 28px;
+  }
+  .map {
+    min-height: 380px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+  .map {
+    min-height: 460px;
+  }
+}
